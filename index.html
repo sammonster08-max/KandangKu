@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#166534">
+<title>KandangKu</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f1;color:#1f2937}
+header{background:#166534;color:white;padding:22px 18px}
+header h1{margin:0;font-size:25px}
+header p{margin:7px 0 0;font-size:13px}
+nav{display:flex;overflow:auto;background:white;padding:8px;gap:6px}
+nav button{white-space:nowrap;border:0;background:#e5e7eb;padding:11px;border-radius:8px}
+nav button.active{background:#166534;color:white}
+main{padding:14px;max-width:700px;margin:auto}
+.card{background:white;padding:15px;border-radius:12px;margin-bottom:12px;box-shadow:0 2px 7px #0001}
+h2{font-size:19px;margin-top:5px}
+input,select,textarea{width:100%;padding:12px;margin:6px 0 12px;border:1px solid #ccc;border-radius:8px;font-size:15px}
+label{font-size:13px;font-weight:bold}
+.btn{background:#166534;color:white;border:0;padding:12px 16px;border-radius:8px;font-weight:bold}
+.delete{background:#dc2626;color:white;border:0;padding:8px;border-radius:7px}
+.stat{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat div{background:#ecfdf5;padding:15px;border-radius:10px}
+.stat strong{font-size:25px;color:#166534;display:block}
+.item{border-bottom:1px solid #eee;padding:12px 0}
+.small{font-size:12px;color:#64748b}
+</style>
+</head>
+<body>
+<header>
+<h1>🐄 KandangKu</h1>
+<p>Aplikasi Manajemen Peternakan Sapi</p>
+</header>
+<nav id="nav">
+<button class="active" onclick="show('home',this)">Beranda</button>
+<button onclick="show('sapi',this)">Data Sapi</button>
+<button onclick="show('kesehatan',this)">Kesehatan</button>
+<button onclick="show('reproduksi',this)">Reproduksi</button>
+<button onclick="show('pakan',this)">Pakan</button>
+<button onclick="show('keuangan',this)">Keuangan</button>
+</nav>
+<main id="app"></main>
+<script>
+let data=JSON.parse(localStorage.getItem('kandangku')||'{"sapi":[],"kesehatan":[],"reproduksi":[],"pakan":[],"keuangan":[]}');
+function save(){localStorage.setItem('kandangku',JSON.stringify(data))}
+function show(page,btn){
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+if(btn)btn.classList.add('active');
+let a=document.getElementById('app');
+if(page==='home'){
+a.innerHTML=`<div class="card"><h2>Selamat Datang di KandangKu 👋</h2><p>Kelola data peternakan sapi Anda dengan mudah.</p><div class="stat">
+<div><strong>${data.sapi.length}</strong>Total Sapi</div>
+<div><strong>${data.kesehatan.length}</strong>Catatan Kesehatan</div>
+<div><strong>${data.reproduksi.length}</strong>Catatan Reproduksi</div>
+<div><strong>${data.pakan.length}</strong>Catatan Pakan</div></div></div>
+<div class="card"><h2>📋 Aktivitas Kandang</h2><p>Catat semua kegiatan peternakan secara rutin.</p><p class="small">Data tersimpan di perangkat ini.</p></div>`;
+}else{
+let titles={sapi:'🐄 Data Sapi',kesehatan:'💊 Kesehatan Sapi',reproduksi:'❤️ Reproduksi Sapi',pakan:'🌿 Catatan Pakan',keuangan:'💰 Keuangan Kandang'};
+let fields={
+sapi:[['id','Nomor / Nama Sapi','text'],['jenis','Jenis Sapi','text'],['kelamin','Jenis Kelamin','select'],['lahir','Tanggal Lahir','date'],['bobot','Bobot (kg)','number'],['beli','Tanggal Pembelian','date']],
+kesehatan:[['id','Nomor / Nama Sapi','text'],['tanggal','Tanggal','date'],['keluhan','Keluhan / Penyakit','text'],['obat','Obat / Tindakan','text']],
+reproduksi:[['id','Nomor / Nama Sapi','text'],['tanggal','Tanggal Birahi / IB','date'],['jenis','Kegiatan','select'],['catatan','Keterangan','text']],
+pakan:[['tanggal','Tanggal','date'],['jenis','Jenis Pakan','text'],['jumlah','Jumlah (kg)','number'],['catatan','Keterangan','text']],
+keuangan:[['tanggal','Tanggal','date'],['jenis','Pemasukan / Pengeluaran','select'],['jumlah','Jumlah (Rp)','number'],['catatan','Keterangan','text']]
+};
+let f=fields[page];
+a.innerHTML=`<div class="card"><h2>${titles[page]}</h2><form id="form">${f.map(x=>`<label>${x[1]}</label>${x[2]==='select'?`<select name="${x[0]}" required>${(x[0]==='kelamin'?['Jantan','Betina']:x[0]==='jenis'?['Birahi','IB','Perkawinan','Pemeriksaan Kebuntingan','Melahirkan']:['Pemasukan','Pengeluaran']).map(v=>`<option>${v}</option>`).join('')}</select>`:`<input name="${x[0]}" type="${x[2]}" ${x[0]==='jumlah'||x[0]==='bobot'?'min="0"':''} required>`}`).join('')}<button class="btn">Simpan Data</button></form></div><div class="card"><h2>Daftar Catatan</h2><div id="list"></div></div>`;
+document.getElementById('form').onsubmit=e=>{
+e.preventDefault();let obj=Object.fromEntries(new FormData(e.target).entries());
+data[page].push(obj);save();show(page,btn);};
+let list=document.getElementById('list');
+data[page].forEach((o,i)=>{let d=document.createElement('div');d.className='item';d.textContent=Object.entries(o).map(([k,v])=>k+': '+v).join(' | ')+' ';let del=document.createElement('button');del.className='delete';del.textContent='Hapus';del.onclick=()=>{if(confirm('Hapus catatan ini?')){data[page].splice(i,1);save();show(page,btn)}};d.appendChild(del);list.appendChild(d)});
+if(!data[page].length)list.textContent='Belum ada catatan.';
+}
+}
+show('home');
+</script>
+</body>
+</html>
