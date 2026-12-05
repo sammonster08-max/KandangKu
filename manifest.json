@@ -1,0 +1,12 @@
+
+{
+  "name": "KandangKu - Manajemen Peternakan",
+  "short_name": "KandangKu",
+  "description": "Aplikasi pencatatan dan manajemen peternakan sapi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f1f5f1",
+  "theme_color": "#166534"
+}
