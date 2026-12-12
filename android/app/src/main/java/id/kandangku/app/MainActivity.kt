@@ -183,7 +183,7 @@ class MainActivity : Activity() {
         card {
             addView(text("Data & cadangan", 18, green, true))
             addView(text("Ekspor catatan ke CSV atau simpan cadangan lengkap untuk dipulihkan nanti."))
-            val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+            val row = LinearLayout(this@MainActivity).apply { orientation = LinearLayout.HORIZONTAL }
             row.addView(button("Ekspor CSV") { exportCsv() }, LinearLayout.LayoutParams(0, -2, 1f))
             row.addView(button("Backup JSON") { backupJson() }, LinearLayout.LayoutParams(0, -2, 1f))
             addView(row)
@@ -203,7 +203,7 @@ class MainActivity : Activity() {
                 addView(text("Lahir ${cow.birthDate.ifBlank { "—" }} · ${formatWeight(cow.weight)} kg"))
                 addView(text("Asal: ${cow.origin.ifBlank { "—" }} · Harga: ${money(cow.purchasePrice.toDouble())}"))
                 if (cow.healthNotes.isNotBlank()) addView(text("Catatan kesehatan: ${cow.healthNotes}"))
-                val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+                val row = LinearLayout(this@MainActivity).apply { orientation = LinearLayout.HORIZONTAL }
                 row.addView(button("Ubah") { showCowForm(cow) }, LinearLayout.LayoutParams(0, -2, 1f))
                 row.addView(button("Hapus") { confirmDeleteCow(cow) }, LinearLayout.LayoutParams(0, -2, 1f))
                 addView(row)
@@ -361,7 +361,7 @@ class MainActivity : Activity() {
                 }
                 if (record.details.isNotBlank()) addView(text(record.details))
                 if (record.amount > 0) addView(text(money(record.amount)))
-                val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+                val row = LinearLayout(this@MainActivity).apply { orientation = LinearLayout.HORIZONTAL }
                 row.addView(button("Ubah") { showRecordForm(module, record) }, LinearLayout.LayoutParams(0, -2, 1f))
                 row.addView(button("Hapus") { confirmDeleteRecord(record) }, LinearLayout.LayoutParams(0, -2, 1f))
                 addView(row)
