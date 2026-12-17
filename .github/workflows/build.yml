@@ -2,6 +2,8 @@ name: Build APK
 on:
   push:
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -29,3 +31,11 @@ jobs:
         with:
           name: KandangKuPro-APK
           path: hasil/KandangKuPro.apk
+      - name: Terbitkan APK di Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="apk-${{ github.run_number }}"
+          gh release create "$TAG" hasil/KandangKuPro.apk --target "$GITHUB_SHA" --prerelease \
+            --title "KandangKu Pro 1.0.0 (uji coba $TAG)" \
+            --notes "APK uji (debug). Unduh KandangKuPro.apk lalu pasang di Android 8.0 ke atas."
