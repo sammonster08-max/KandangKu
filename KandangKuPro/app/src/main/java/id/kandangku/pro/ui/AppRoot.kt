@@ -6,6 +6,7 @@ import android.Manifest
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -16,6 +17,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import id.kandangku.pro.R
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavType
 import androidx.navigation.compose.*
@@ -83,7 +87,10 @@ fun AppRoot(vm: AppViewModel) {
             val loaded = data
             if (loaded == null) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
-            } else NavHost(nav, "home", Modifier.padding(padding).imePadding()) {
+            } else Box(Modifier.fillMaxSize().padding(padding)) {
+                Image(painterResource(R.drawable.latar_padang), null,
+                    Modifier.align(Alignment.BottomCenter).fillMaxWidth(), contentScale = ContentScale.FillWidth, alpha = 0.55f)
+                NavHost(nav, "home", Modifier.fillMaxSize().imePadding()) {
                 composable("home") { Dashboard(vm, loaded, go) }
                 composable("cattle") { ListScreen(vm, loaded, MODULES.getValue("cattle"), 0, go) }
                 composable("calendar") { Calendar(vm, loaded, go) }
@@ -113,6 +120,7 @@ fun AppRoot(vm: AppViewModel) {
                     FormScreen(vm, loaded, MODULES.getValue(it.arguments!!.getString("module")!!),
                         it.arguments!!.getLong("id"), it.arguments!!.getLong("cattle"), back)
                 }
+            }
             }
         }
     }

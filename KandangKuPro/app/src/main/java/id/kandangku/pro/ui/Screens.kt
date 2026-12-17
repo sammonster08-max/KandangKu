@@ -1,6 +1,18 @@
 package id.kandangku.pro.ui
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.*
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import id.kandangku.pro.R
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -31,7 +43,15 @@ fun Dashboard(vm: AppViewModel, data: Snapshot, go: (String) -> Unit) {
 
     LazyColumn(Modifier.fillMaxSize().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         item {
-            Text(data.profile?.farmName ?: "Selamat datang", Modifier.padding(top = 8.dp), style = MaterialTheme.typography.headlineSmall)
+            Box(Modifier.fillMaxWidth().padding(top = 4.dp).aspectRatio(1.875f).clip(RoundedCornerShape(20.dp))) {
+                Image(painterResource(R.drawable.banner_kandang), "Ilustrasi kandang dan sapi",
+                    Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+                Column(Modifier.align(Alignment.TopStart).padding(14.dp)) {
+                    Text(data.profile?.farmName ?: "Selamat datang", style = MaterialTheme.typography.headlineSmall,
+                        fontWeight = FontWeight.Bold, color = Color(0xFF123D2A), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(Rules.formatDate(today, "EEEE, dd MMMM yyyy"), style = MaterialTheme.typography.bodyMedium, color = Color(0xFF203027))
+                }
+            }
             if (data.profile == null) TextButton({ go("form/profile") }) { Text("Isi profil kandang") }
         }
         item {
@@ -60,21 +80,37 @@ fun Dashboard(vm: AppViewModel, data: Snapshot, go: (String) -> Unit) {
             InfoCard("Keuangan bulan ini",
                 "Masuk ${Rules.rupiah(income)}\nKeluar ${Rules.rupiah(expense)}\nSelisih ${Rules.rupiah(income - expense)}",
                 onClick = { go("list/finance") })
+            if (income + expense > 0) Column {
             val max = maxOf(income, expense, 1L).toFloat()
             LinearProgressIndicator({ income / max }, Modifier.fillMaxWidth().padding(top = 6.dp))
             LinearProgressIndicator({ expense / max }, Modifier.fillMaxWidth().padding(top = 4.dp), color = MaterialTheme.colorScheme.tertiary)
+            }
         }
         item {
             val menu = listOf(
-                "Timbang" to "list/weight", "Birahi" to "list/heat", "IB / Kawin" to "list/breeding",
-                "Kebuntingan" to "list/pregnancy", "Kelahiran" to "list/birth", "Kesehatan" to "list/health",
-                "Vaksin & cacing" to "list/vaccine", "Pakan" to "feed", "Keuangan" to "list/finance",
-                "Backup & Restore" to "backup",
+                Triple("Timbang", "list/weight", Icons.Default.MonitorWeight),
+                Triple("Birahi", "list/heat", Icons.Default.Favorite),
+                Triple("IB / Kawin", "list/breeding", Icons.Default.Science),
+                Triple("Kebuntingan", "list/pregnancy", Icons.Default.PregnantWoman),
+                Triple("Kelahiran", "list/birth", Icons.Default.ChildCare),
+                Triple("Kesehatan", "list/health", Icons.Default.MedicalServices),
+                Triple("Vaksin & cacing", "list/vaccine", Icons.Default.Vaccines),
+                Triple("Pakan", "feed", Icons.Default.Grass),
+                Triple("Keuangan", "list/finance", Icons.Default.Payments),
+                Triple("Backup & Restore", "backup", Icons.Default.Backup),
             )
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 menu.chunked(2).forEach { row ->
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        row.forEach { (label, route) -> FilledTonalButton({ go(route) }, Modifier.weight(1f)) { Text(label) } }
+                        row.forEach { (label, route, icon) ->
+                            Card(Modifier.weight(1f).clickable { go(route) }) {
+                                Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                                    Icon(icon, null, tint = MaterialTheme.colorScheme.primary)
+                                    Spacer(Modifier.width(10.dp))
+                                    Text(label, style = MaterialTheme.typography.labelLarge)
+                                }
+                            }
+                        }
                     }
                 }
             }

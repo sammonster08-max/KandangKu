@@ -55,6 +55,7 @@ jobs:
           api-level: ${{ matrix.api }}
           arch: x86_64
           target: default
+          profile: pixel_5
           script: bash KandangKuPro/tes-pasang.sh
   terbit:
     needs: tes-pasang
@@ -70,5 +71,5 @@ jobs:
         run: |
           TAG="apk-${{ github.run_number }}"
           gh release create "$TAG" hasil/KandangKuPro.apk -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
-            --title "KandangKu Pro 1.0.1 (uji coba $TAG)" \
+            --title "KandangKu Pro 1.0.2 (uji coba $TAG)" \
             --notes "APK sudah dites pasang dan buka di emulator Android 10 dan 14."
