@@ -1,0 +1,31 @@
+name: Build APK
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ekstrak ZIP bila proyek diunggah sebagai ZIP
+        run: |
+          if [ -f KandangKuPro.zip ]; then unzip -o -q KandangKuPro.zip; fi
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+      - name: Tes dan build
+        run: |
+          DIR=.
+          if [ -d KandangKuPro ]; then DIR=KandangKuPro; fi
+          cd $DIR
+          gradle --no-daemon testDebugUnitTest assembleDebug
+          mkdir -p "$GITHUB_WORKSPACE/hasil"
+          cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/hasil/KandangKuPro.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KandangKuPro-APK
+          path: hasil/KandangKuPro.apk

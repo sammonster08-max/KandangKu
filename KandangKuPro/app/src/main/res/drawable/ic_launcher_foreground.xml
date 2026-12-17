@@ -1,0 +1,15 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- tanduk -->
+    <path android:fillColor="#D7A93B" android:pathData="M38,40 C30,39 26,33 28,25 C31,31 36,32 43,34 Z M70,40 C78,39 82,33 80,25 C77,31 72,32 65,34 Z" />
+    <!-- telinga -->
+    <path android:fillColor="#FAFBF8" android:pathData="M37,45 C28,41 23,45 22,51 C28,56 35,54 39,50 Z M71,45 C80,41 85,45 86,51 C80,56 73,54 69,50 Z" />
+    <!-- kepala -->
+    <path android:fillColor="#FAFBF8" android:pathData="M38,37 C45,31 63,31 70,37 C74,48 69,62 65,68 L43,68 C39,62 34,48 38,37 Z" />
+    <!-- moncong -->
+    <path android:fillColor="#D7A93B" android:pathData="M43,64 C47,60 61,60 65,64 C70,73 64,81 54,81 C44,81 38,73 43,64 Z" />
+    <path android:fillColor="#174B35" android:pathData="M46,71 a2.5,3 0 1,0 5,0 a2.5,3 0 1,0 -5,0 Z M57,71 a2.5,3 0 1,0 5,0 a2.5,3 0 1,0 -5,0 Z M43,49 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0 Z M59,49 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0 Z" />
+    <!-- daun -->
+    <path android:fillColor="#4F8A52" android:pathData="M63,86 C65,75 74,71 85,72 C83,83 75,88 63,86 Z" />
+    <path android:strokeColor="#FAFBF8" android:strokeWidth="1.5" android:pathData="M65,85 C70,80 75,77 81,75" />
+</vector>
